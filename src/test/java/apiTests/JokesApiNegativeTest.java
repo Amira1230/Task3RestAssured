@@ -10,7 +10,7 @@ import static org.hamcrest.Matchers.*;
 
 public class JokesApiNegativeTest {
 
-    //  Test for invalid base URI (host not found)
+    // Test for invalid base URI (host not found)
     @Test
     public void invalidBaseURI() {
         try {
@@ -21,11 +21,11 @@ public class JokesApiNegativeTest {
                     .get("/random_joke");
             Assert.fail("Expected connection failure, but got status: " + response.getStatusCode());
         } catch (Exception e) {
-            System.out.println("✅ Invalid base URI test passed.");
+            System.out.println("Invalid base URI test passed.");
         }
     }
 
-    //  Test for valid endpoint but wrong path (404 Not Found)
+    // Test for valid endpoint but wrong path (404 Not Found)
     @Test
     public void testNotFoundEndpoint() {
         given()
@@ -36,7 +36,7 @@ public class JokesApiNegativeTest {
                 .statusCode(404);
     }
 
-    //  Test for invalid joke ID (non-existent ID)
+    // Test for invalid joke ID (non-existent ID)
     @Test
     public void jokeWithInvalidId() {
         given()
@@ -53,9 +53,9 @@ public class JokesApiNegativeTest {
         given()
                 .baseUri("https://official-joke-api.appspot.com")
                 .when()
-                .get("/jokes//random") // نوع فارغ
+                .get("/jokes//random")
                 .then()
-                .statusCode(404); // أو 200 حسب سلوك الـ API
+                .statusCode(404);
     }
 
     // Test for XSS attempt in joke type
@@ -66,10 +66,10 @@ public class JokesApiNegativeTest {
                 .when()
                 .get("/jokes/<script>alert('xss')</script>/random")
                 .then()
-                .statusCode(404); // أو 200 لو الـ API بيتجاهله
+                .statusCode(404);
     }
 
-    //  Test for LARGE NUM OF ID
+    // Test for extremely large ID
     @Test
     public void jokeWithHugeId() {
         given()
@@ -80,7 +80,7 @@ public class JokesApiNegativeTest {
                 .statusCode(404);
     }
 
-    //  Test BY USING POST METHOD
+    // Test using POST on a GET endpoint
     @Test
     public void postOnGetEndpoint() {
         given()
@@ -88,9 +88,10 @@ public class JokesApiNegativeTest {
                 .when()
                 .post("/random_joke")
                 .then()
-                .statusCode(404); // Express.js returns 404
+                .statusCode(404);
     }
-    //TEST CASE SENSETIVE
+
+    // Test case sensitivity
     @Test
     public void jokeTypeUpperCase() {
         given()

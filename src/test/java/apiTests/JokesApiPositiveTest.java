@@ -7,7 +7,7 @@ import static org.hamcrest.Matchers.*;
 
 public class JokesApiPositiveTest {
 
-    //  Random joke
+    // Random joke
     @Test
     public void randomJokeWithDataTypeCheck() {
         given()
@@ -26,8 +26,7 @@ public class JokesApiPositiveTest {
                 .body("punchline", instanceOf(String.class));
     }
 
-
-    //  Types of jokes
+    // Types of jokes
     @Test
     public void jokeTypes() {
         given()
@@ -36,10 +35,10 @@ public class JokesApiPositiveTest {
                 .get("/types")
                 .then()
                 .statusCode(200)
-                .body("$", not(empty())); // نتاكد انه في انواع موجودة
+                .body("$", not(empty()));
     }
 
-    //  Ten random jokes
+    // Ten random jokes
     @Test
     public void tenRandomJokes() {
         given()
@@ -55,7 +54,7 @@ public class JokesApiPositiveTest {
                 .body("punchline", everyItem(not(isEmptyString())));
     }
 
-    //  Random joke by type
+    // Random joke by type
     @Test
     public void randomJokeByType() {
         given()
@@ -69,7 +68,7 @@ public class JokesApiPositiveTest {
                 .body("[0].punchline", not(isEmptyString()));
     }
 
-    //  Ten jokes by type
+    // Ten jokes by type
     @Test
     public void tenJokesByType() {
         given()
@@ -84,7 +83,7 @@ public class JokesApiPositiveTest {
                 .body("punchline", everyItem(not(isEmptyString())));
     }
 
-    //  Joke by ID
+    // Joke by ID
     @Test
     public void jokeById() {
         given()
@@ -98,6 +97,8 @@ public class JokesApiPositiveTest {
                 .body("setup", not(isEmptyString()))
                 .body("punchline", not(isEmptyString()));
     }
+
+    // Response time check
     @Test
     public void checkResponseTime() {
         given()
@@ -106,8 +107,10 @@ public class JokesApiPositiveTest {
                 .get("/random_joke")
                 .then()
                 .statusCode(200)
-                .time(lessThan(2000L)); // أقل من 2000 ملي ثانية
+                .time(lessThan(2000L));
     }
+
+    // Multiple requests return different jokes
     @Test
     public void randomJokeMultipleRequests() {
         int firstId =
@@ -130,5 +133,4 @@ public class JokesApiPositiveTest {
 
         assert firstId != secondId;
     }
-
 }
